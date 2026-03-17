@@ -1,0 +1,27 @@
+model: yolo26l.pt
+imgsz: 640
+epochs: 100
+patience: 20
+batch: 8
+device: 0
+workers: 8
+save_period: 5
+cache: auto
+wandb: false
+wandb_project: cracker_detection
+wandb_mode: online
+pretrained: true
+project: runs/train
+name: cracker_yolo26l_domain_aug
+
+# Stronger domain-shift augmentation for color/style variation.
+hsv_h: 0.03
+hsv_s: 0.9
+hsv_v: 0.6
+bgr: 0.2
+translate: 0.1
+scale: 0.4
+degrees: 5.0
+mosaic: 0.3
+close_mosaic: 10
+erasing: 0.5
